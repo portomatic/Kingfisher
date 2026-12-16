@@ -18,7 +18,7 @@ concurrency:
 jobs:
   run-tests:
     name: test (Xcode ${{ matrix.xcode }}, ${{ matrix.label }})
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ (startsWith(matrix.runner, 'macos-') || startsWith(matrix.runner, 'xcode-')) && 'macarm-macos-26' || matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
